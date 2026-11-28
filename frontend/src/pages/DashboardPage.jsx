@@ -11,7 +11,7 @@ import {
   Users,
 } from 'lucide-react'
 
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useOutletContext } from 'react-router-dom'
 import CardModuloDashboard from '../components/dashboard/CardModuloDashboard'
 import DashboardPaciente from '../components/dashboard/DashboardPaciente'
 import { useAuth } from '../context/auth'
@@ -72,15 +72,7 @@ function DashboardPage() {
   const [pacientes, setPacientes] = useState([])
   const [cargando, setCargando] = useState(true)
   const [errorDatos, setErrorDatos] = useState('')
-  const [marca, setMarca] = useState({ nombre: '', nombreProfesional: '', logo: '' })
-  useEffect(() => {
-    if (user.role !== 'nutritionist') return undefined
-    let activo = true
-    const cargar = () => client.get('/clinica').then(({data}) => { if (activo) setMarca(data.clinica || {}) }).catch(() => {})
-    cargar()
-    window.addEventListener('nutria-clinica-actualizada', cargar)
-    return () => { activo = false; window.removeEventListener('nutria-clinica-actualizada', cargar) }
-  }, [user.role])
+  const { marca = {} } = useOutletContext() || {}
 
   useEffect(() => {
     if (user.role !== 'nutritionist') return undefined

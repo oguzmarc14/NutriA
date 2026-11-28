@@ -51,6 +51,17 @@ import { usePacienteTrabajo } from '../context/pacienteTrabajo'
 
 const accountRow = "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-semibold [&>svg]:shrink-0 text-[#246b55] hover:bg-[#eef5f1] dark:text-[#cde8d7] dark:hover:bg-[#294338]"
 
+function IdentidadConsultorio({ marca }) {
+  const nombre = marca.nombre?.trim() || 'Mi consultorio'
+  return <Link to="/mi-clinica" title={nombre}
+    className="flex min-w-0 items-center gap-2 rounded-lg focus-visible:ring-2 focus-visible:ring-[#246b55]">
+    <span className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-lg border border-[#c8dbd0] bg-white text-[#246b55]">
+      {marca.logo ? <img src={marca.logo} alt="" className="h-full w-full object-contain"/> : <Building2 size={17} aria-hidden="true"/>}
+    </span>
+    <span className="truncate text-sm font-extrabold text-[#173f34]">{nombre}</span>
+  </Link>
+}
+
 function PerfilMenu({ user, roleLabel, cerrarSesion, abrirNotificaciones }) {
   const menuRef = useRef(null)
   const closeMenu = () => { if (menuRef.current) menuRef.current.open = false }
@@ -108,6 +119,16 @@ function PerfilMenu({ user, roleLabel, cerrarSesion, abrirNotificaciones }) {
 
 function DashboardLayout() {
   const { logout, user } = useAuth()
+  const [marca, setMarca] = useState({ nombre: '', nombreProfesional: '', logo: '' })
+  useEffect(() => {
+    if (user.role !== 'nutritionist') return undefined
+    setMarca({})
+    let activo = true
+    const cargar = () => client.get('/clinica').then(({data}) => { if (activo) setMarca(data.clinica || {}) }).catch(() => {})
+    cargar()
+    window.addEventListener('nutria-clinica-actualizada', cargar)
+    return () => { activo = false; window.removeEventListener('nutria-clinica-actualizada', cargar) }
+  }, [user.role, user.id])
   const { pacienteTrabajo, cerrarTrabajo } = usePacienteTrabajo()
 
   const location = useLocation()
@@ -439,10 +460,11 @@ function DashboardLayout() {
             </button>
           )}
           <div className="min-w-0">
-            <p className="text-sm font-extrabold tracking-tight text-[#173f34]">NutriA</p>
-            {user.role === 'nutritionist' && <p className="max-w-[48vw] truncate text-[10px] font-semibold text-[#246b55]">{pacienteTrabajo ? `● ${pacienteTrabajo.name}` : 'Sin paciente activo'}</p>}
+            {user.role === 'nutritionist' ? <IdentidadConsultorio marca={marca} />
+              : <p className="text-sm font-extrabold tracking-tight text-[#173f34]">NutriA</p>}
+            {user.role === 'nutritionist' && <p className="max-w-full truncate text-[10px] font-semibold text-[#246b55]">{pacienteTrabajo ? `● ${pacienteTrabajo.name}` : 'Sin paciente activo'}</p>}
           </div>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex shrink-0 items-center gap-2">
             {user.role === 'nutritionist' && <CentroAvisosNutriologo modo="movil" triggerRef={avisosMovil} />}
              {user.role === 'patient' && <CentroAvisosPaciente triggerRef={avisosMovil} />}
             <BotonInstalarApp />
@@ -456,6 +478,7 @@ function DashboardLayout() {
             className="mr-2 grid h-8 w-8 shrink-0 place-items-center rounded-lg text-[#246b55] hover:bg-[#d8ebe0]">
             {sidebarPlanesVisible ? <PanelLeftClose size={18}/> : <PanelLeftOpen size={18}/>}
           </button>}
+          {user.role === 'nutritionist' && <div className="min-w-0 max-w-[40%]"><IdentidadConsultorio marca={marca} /></div>}
           {user.role === 'nutritionist' ? (
             <div className="flex min-w-0 items-center gap-2">
               <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${pacienteTrabajo ? 'bg-[#e1f0e7] text-[#246b55]' : 'bg-[#edf2ed] text-[#82968b]'}`}>
@@ -502,7 +525,7 @@ function DashboardLayout() {
           {/* CONTENIDO */}
 
           <div className="relative z-10 min-h-[calc(100vh-64px)] min-w-0 pb-[92px] md:pb-0">
-            <Outlet />
+            <Outlet context={{ marca }} />
           </div>
         </div>
       </main>
