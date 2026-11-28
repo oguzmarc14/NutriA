@@ -1,4 +1,5 @@
 export function valorNumerico(valor) {
+  if (valor == null || (typeof valor === 'string' && !valor.trim())) return null
   const numero = Number(valor)
   return Number.isFinite(numero) ? numero : null
 }

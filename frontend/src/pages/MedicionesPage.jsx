@@ -95,14 +95,12 @@ const coloresPaciente = [
 
 function MedicionesPage() {
   const navigate = useNavigate()
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const { cerrarTrabajo, iniciarTrabajo, pacienteTrabajo } =
     usePacienteTrabajo()
   const pacienteSolicitado = searchParams.get('paciente') || ''
   const [pacientes, setPacientes] = useState([])
-  const [pacienteId, setPacienteId] = useState(
-    pacienteSolicitado || pacienteTrabajo?.id || '',
-  )
+  const pacienteId = pacienteSolicitado || pacienteTrabajo?.id || ''
   const [mediciones, setMediciones] = useState([])
 
   const [busqueda, setBusqueda] = useState('')
@@ -167,15 +165,12 @@ function MedicionesPage() {
       (item) => item._id === pacienteSolicitado,
     )
 
-    if (paciente && pacienteTrabajo?.id !== paciente._id) {
-      iniciarTrabajo(paciente)
-    }
-  }, [
-    iniciarTrabajo,
-    pacienteSolicitado,
-    pacienteTrabajo?.id,
-    pacientes,
-  ])
+    if (!paciente) return
+    if (pacienteTrabajo?.id !== paciente._id) iniciarTrabajo(paciente)
+    const params = new URLSearchParams(searchParams)
+    params.delete('paciente')
+    setSearchParams(params, { replace: true })
+  }, [iniciarTrabajo, pacienteSolicitado, pacienteTrabajo?.id, pacientes, searchParams, setSearchParams])
 
   /*
    * ----------------------------------------------------
@@ -184,12 +179,18 @@ function MedicionesPage() {
    */
 
   useEffect(() => {
+    setMedicionSeleccionada(null)
+    setMostrarFormulario(false)
+    setMedicionEditandoId('')
     if (!pacienteId) {
       setMediciones([])
       setEdad('')
+      setCargandoHistorial(false)
       return
     }
 
+    let vigente = true
+    setMediciones([])
     async function cargarHistorial() {
       try {
         setCargandoHistorial(true)
@@ -200,28 +201,31 @@ function MedicionesPage() {
           `/mediciones/${pacienteId}`,
         )
 
+        if (!vigente) return
         setMediciones(data.mediciones || [])
 
         if (data.paciente?.birthDate) {
           setEdad(
             calcularEdad(
               data.paciente.birthDate,
-            ).toString(),
+            )?.toString() || '',
           )
         } else {
           setEdad('')
         }
       } catch (err) {
+        if (!vigente) return
         setError(
           err.response?.data?.message ||
             'No fue posible cargar el historial de mediciones',
         )
       } finally {
-        setCargandoHistorial(false)
+        if (vigente) setCargandoHistorial(false)
       }
     }
 
     cargarHistorial()
+    return () => { vigente = false }
   }, [pacienteId])
 
   /*
@@ -567,7 +571,6 @@ function MedicionesPage() {
 
   function seleccionarPaciente(paciente) {
     iniciarTrabajo(paciente)
-    setPacienteId(paciente._id)
     setError('')
     setMensaje('')
     setMostrarFormulario(false)
@@ -577,7 +580,11 @@ function MedicionesPage() {
 
   function regresarPacientes() {
     cerrarTrabajo()
-    setPacienteId('')
+    if (pacienteSolicitado) {
+      const params = new URLSearchParams(searchParams)
+      params.delete('paciente')
+      setSearchParams(params, { replace: true })
+    }
     setMediciones([])
 
     setPeso('')
@@ -621,7 +628,7 @@ function MedicionesPage() {
                 </p>
 
                 <h1 className="text-3xl font-black tracking-tight text-[#173f34] md:text-4xl">
-                  Selecciona un paciente
+                  Mediciones de pacientes
                 </h1>
 
                 <p className="mt-2 max-w-2xl text-slate-500">
@@ -729,6 +736,11 @@ function MedicionesPage() {
                 <h1 className="text-3xl font-extrabold tracking-tight text-[#173f34] md:text-4xl">{pacienteSeleccionado?.name || 'Seguimiento de mediciones'}</h1>
                 <p className="mt-2 max-w-2xl text-slate-500">Consulta el historial de mediciones, visualiza el progreso y registra nuevas mediciones.</p>
               </div>
+              <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={regresarPacientes}
+                className="min-h-11 rounded-xl border border-[#c9ddd3] bg-white px-4 text-sm font-bold text-[#246b55] hover:bg-[#edf5ef]">
+                Todos los pacientes
+              </button>
               <button
                 type="button"
                 onClick={() => {
@@ -745,6 +757,7 @@ function MedicionesPage() {
                   ? (medicionEditandoId ? 'Cancelar edición' : 'Cerrar formulario')
                   : 'Nueva medición'}
               </button>
+              </div>
             </div>
 
             {error && (
@@ -771,7 +784,9 @@ function MedicionesPage() {
 
             {!cargandoHistorial && mediciones.length > 0 && !mostrarFormulario && (
               <ResumenProgresoMediciones
+                key={pacienteId}
                 mediciones={mediciones}
+                onVerMedicion={setMedicionSeleccionada}
                 onComparar={() => navigate(`/mediciones/comparar?paciente=${pacienteId}`)}
               />
             )}

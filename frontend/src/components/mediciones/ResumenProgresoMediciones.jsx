@@ -10,7 +10,7 @@ const metricas = [
   { campo: 'masaMuscular', label: 'Masa muscular', unidad: ' kg' },
 ]
 
-function ResumenProgresoMediciones({ mediciones, onComparar, permitirComparar = true }) {
+function ResumenProgresoMediciones({ mediciones, onComparar, permitirComparar = true, onVerMedicion }) {
   const ordenadas = ordenarMediciones(mediciones)
   const ultima = ordenadas[0]
   const primera = ordenadas.at(-1)
@@ -20,7 +20,7 @@ function ResumenProgresoMediciones({ mediciones, onComparar, permitirComparar = 
       <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#4d816f]">Resumen del progreso</p>
-          <h2 className="mt-1 text-2xl font-black text-[#173f34]">Primera medicion → ultima medicion</h2>
+          <h2 className="mt-1 text-2xl font-black text-[#173f34]">Primera y última medición</h2>
         </div>
         <div className="flex gap-2">
           <span className="inline-flex items-center gap-2 rounded-xl bg-white/75 px-3 py-2 text-xs font-bold text-[#48685c]"><ClipboardList size={15} />{mediciones.length} mediciones</span>
@@ -49,7 +49,7 @@ function ResumenProgresoMediciones({ mediciones, onComparar, permitirComparar = 
         })}
       </div>
 
-      <GraficaEvolucionMediciones mediciones={ordenadas} />
+      <GraficaEvolucionMediciones mediciones={ordenadas} onVerMedicion={onVerMedicion} />
 
       {permitirComparar && <div className="mt-5 flex justify-center">
         <button type="button" onClick={onComparar} className="inline-flex items-center gap-2 rounded-xl border border-[#aacabb] bg-white px-5 py-3 text-sm font-extrabold text-[#246b55] transition hover:bg-[#f2f8f5]">
