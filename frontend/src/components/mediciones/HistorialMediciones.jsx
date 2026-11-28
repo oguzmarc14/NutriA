@@ -1,9 +1,15 @@
+import { useState } from 'react'
 import { Calculator, History, Plus } from 'lucide-react'
 import { ordenarMediciones } from '../../utils/mediciones'
 import CardHistorialMedicion from './CardHistorialMedicion'
 
 function HistorialMediciones({ mediciones, cargando = false, onVer, onEditar, onRegistrar, soloLectura = false }) {
   const ordenadas = ordenarMediciones(mediciones)
+  const [pagina, setPagina] = useState(0)
+  const limite = 10
+  const ultimaPagina = Math.max(0, Math.ceil(ordenadas.length / limite) - 1)
+  const paginaActual = Math.min(pagina, ultimaPagina)
+  const inicio = paginaActual * limite
 
   return (
     <section className="rounded-3xl border border-[#d5e1e3] bg-gradient-to-br from-[#f7fbfb] to-[#edf4f4] p-5 shadow-[0_14px_40px_rgba(40,76,80,0.06)] md:p-6">
@@ -21,9 +27,16 @@ function HistorialMediciones({ mediciones, cargando = false, onVer, onEditar, on
         </div>
       ) : (
         <div className="space-y-4">
-          {ordenadas.map((medicion, indice) => (
-            <CardHistorialMedicion key={medicion._id} medicion={medicion} anterior={ordenadas[indice + 1]} esUltima={indice === 0} onVer={onVer} onEditar={onEditar} soloLectura={soloLectura} />
+          {ordenadas.slice(inicio, inicio + limite).map((medicion, indice) => (
+            <CardHistorialMedicion key={medicion._id} medicion={medicion} anterior={ordenadas[inicio + indice + 1]} esUltima={inicio + indice === 0} onVer={onVer} onEditar={onEditar} soloLectura={soloLectura} />
           ))}
+          {ultimaPagina > 0 && <nav aria-label="Páginas del historial de mediciones" className="flex flex-wrap items-center justify-between gap-2">
+            <p role="status" className="text-xs text-[#52716a]">{inicio + 1}–{Math.min(inicio + limite, ordenadas.length)} de {ordenadas.length} registros</p>
+            <div className="flex gap-2">
+              <button type="button" disabled={paginaActual === 0} onClick={() => setPagina(paginaActual - 1)} className="min-h-11 rounded-lg border border-[#c9ddd3] bg-white px-3 text-xs font-bold text-[#246b55] disabled:opacity-40">Más recientes</button>
+              <button type="button" disabled={paginaActual === ultimaPagina} onClick={() => setPagina(paginaActual + 1)} className="min-h-11 rounded-lg border border-[#c9ddd3] bg-white px-3 text-xs font-bold text-[#246b55] disabled:opacity-40">Más antiguas</button>
+            </div>
+          </nav>}
         </div>
       )}
     </section>
