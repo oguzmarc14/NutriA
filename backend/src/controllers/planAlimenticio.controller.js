@@ -254,6 +254,18 @@ const planSchema =
         .trim()
         .optional(),
 
+    imagenPortada: z.string().max(280000).refine(valor => {
+      if (valor === '') return true
+      const prefijo = 'data:image/webp;base64,'
+      if (!valor.startsWith(prefijo)) return false
+      const contenido = valor.slice(prefijo.length)
+      const imagen = Buffer.from(contenido, 'base64')
+      return imagen.toString('base64') === contenido && imagen.length >= 20 &&
+        imagen.toString('ascii', 0, 4) === 'RIFF' && imagen.toString('ascii', 8, 12) === 'WEBP' &&
+        imagen.readUInt32LE(4) + 8 === imagen.length &&
+        ['VP8 ', 'VP8L', 'VP8X'].includes(imagen.toString('ascii', 12, 16))
+    }, 'La portada debe ser una imagen WebP válida.').optional(),
+
     metaEnergiaKcal: z.number().positive().nullable().optional(),
 
     comidas:
@@ -640,6 +652,7 @@ async function crearPlanAlimenticio(
             parsed.data.objetivo ||
             '',
 
+          imagenPortada: parsed.data.imagenPortada ?? '',
           metaEnergiaKcal: parsed.data.metaEnergiaKcal ?? null,
           comidas,
 
@@ -768,6 +781,7 @@ async function actualizarPlanAlimenticio(req, res, next) {
       {
         nombre: parsed.data.nombre,
         objetivo: parsed.data.objetivo || '',
+        ...(parsed.data.imagenPortada !== undefined && { imagenPortada: parsed.data.imagenPortada }),
         ...(parsed.data.metaEnergiaKcal !== undefined && { metaEnergiaKcal: parsed.data.metaEnergiaKcal }),
         comidas,
         fechaInicio: parsed.data.fechaInicio,

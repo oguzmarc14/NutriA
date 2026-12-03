@@ -2,6 +2,7 @@ require('dotenv').config()
 
 const app = require('./app')
 const { connectDatabase } = require('./config/database')
+const { cargarAmpliacionAlimentos } = require('./scripts/cargarAmpliacionAlimentos')
 
 const port = Number(process.env.PORT) || 4000
 
@@ -11,6 +12,12 @@ async function startServer() {
   }
 
   await connectDatabase()
+  try {
+    const nuevos = await cargarAmpliacionAlimentos()
+    console.log(`Ampliación del catálogo verificado: ${nuevos} alimentos nuevos`)
+  } catch (error) {
+    console.error('No fue posible cargar la ampliación del catálogo:', error.message)
+  }
 
   const {processReceipts}=require('./services/push.service')
   void processReceipts()

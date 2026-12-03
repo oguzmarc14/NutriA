@@ -76,6 +76,7 @@ router.post('/mis-dietas', allowRoles('nutritionist'), async (req, res, next) =>
     const snapshot = {
       nombre: original.nombre,
       objetivo: original.objetivo || '',
+      imagenPortada: original.imagenPortada || '',
       fechaInicio: original.fechaInicio,
       metaEnergiaKcal: original.metaEnergiaKcal ?? null,
       comidas: original.comidas.map(meal => ({

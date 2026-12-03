@@ -1,0 +1,823 @@
+{
+  "metadata": {
+    "origen": "usda",
+    "activo": true,
+    "revisado": true,
+    "fechaRevision": "2026-12-02T00:00:00.000Z",
+    "equivalentes": 0,
+    "porcion": {
+      "cantidad": 100,
+      "unidad": "g",
+      "gramos": 100,
+      "descripcion": "100 g"
+    },
+    "notasRevision": "Composición por 100 g del registro USDA indicado. Sin equivalencia SMAE asignada."
+  },
+  "alimentos": [
+    {
+      "nombre": "Frambuesa cruda",
+      "grupo": "Frutas",
+      "fdcId": "167755",
+      "nutrimentos": {
+        "kcal": 52.0,
+        "proteina": 1.2,
+        "carbohidratos": 11.9,
+        "grasas": 0.65,
+        "fibra": 6.5,
+        "sodio": 1.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Raspberries, raw · composición por 100 g",
+          "identificador": "167755",
+          "url": "https://fdc.nal.usda.gov/food-details/167755/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Guanábana cruda",
+      "grupo": "Frutas",
+      "fdcId": "167761",
+      "nutrimentos": {
+        "kcal": 66.0,
+        "proteina": 1.0,
+        "carbohidratos": 16.8,
+        "grasas": 0.3,
+        "fibra": 3.3,
+        "sodio": 14.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Soursop, raw · composición por 100 g",
+          "identificador": "167761",
+          "url": "https://fdc.nal.usda.gov/food-details/167761/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Tamarindo crudo",
+      "grupo": "Frutas",
+      "fdcId": "167763",
+      "nutrimentos": {
+        "kcal": 239,
+        "proteina": 2.8,
+        "carbohidratos": 62.5,
+        "grasas": 0.6,
+        "fibra": 5.1,
+        "sodio": 28.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Tamarinds, raw · composición por 100 g",
+          "identificador": "167763",
+          "url": "https://fdc.nal.usda.gov/food-details/167763/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Naranja enana (kumquat) cruda",
+      "grupo": "Frutas",
+      "fdcId": "168154",
+      "nutrimentos": {
+        "kcal": 71.0,
+        "proteina": 1.88,
+        "carbohidratos": 15.9,
+        "grasas": 0.86,
+        "fibra": 6.5,
+        "sodio": 10.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Kumquats, raw · composición por 100 g",
+          "identificador": "168154",
+          "url": "https://fdc.nal.usda.gov/food-details/168154/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Dátil Medjool",
+      "grupo": "Frutas",
+      "fdcId": "168191",
+      "nutrimentos": {
+        "kcal": 277,
+        "proteina": 1.81,
+        "carbohidratos": 75.0,
+        "grasas": 0.15,
+        "fibra": 6.7,
+        "sodio": 1.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Dates, medjool · composición por 100 g",
+          "identificador": "168191",
+          "url": "https://fdc.nal.usda.gov/food-details/168191/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Longán crudo",
+      "grupo": "Frutas",
+      "fdcId": "169089",
+      "nutrimentos": {
+        "kcal": 60.0,
+        "proteina": 1.31,
+        "carbohidratos": 15.1,
+        "grasas": 0.1,
+        "fibra": 1.1,
+        "sodio": 0.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Longans, raw · composición por 100 g",
+          "identificador": "169089",
+          "url": "https://fdc.nal.usda.gov/food-details/169089/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Maracuyá morado crudo",
+      "grupo": "Frutas",
+      "fdcId": "169108",
+      "nutrimentos": {
+        "kcal": 97.0,
+        "proteina": 2.2,
+        "carbohidratos": 23.4,
+        "grasas": 0.7,
+        "fibra": 10.4,
+        "sodio": 28.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Passion-fruit, (granadilla), purple, raw · composición por 100 g",
+          "identificador": "169108",
+          "url": "https://fdc.nal.usda.gov/food-details/169108/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Nectarina cruda",
+      "grupo": "Frutas",
+      "fdcId": "169914",
+      "nutrimentos": {
+        "kcal": 44.0,
+        "proteina": 1.06,
+        "carbohidratos": 10.6,
+        "grasas": 0.32,
+        "fibra": 1.7,
+        "sodio": 0.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Nectarines, raw · composición por 100 g",
+          "identificador": "169914",
+          "url": "https://fdc.nal.usda.gov/food-details/169914/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Melocotón amarillo crudo",
+      "grupo": "Frutas",
+      "fdcId": "169928",
+      "nutrimentos": {
+        "kcal": 39.0,
+        "proteina": 0.91,
+        "carbohidratos": 9.54,
+        "grasas": 0.25,
+        "fibra": 1.5,
+        "sodio": 0.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Peaches, yellow, raw · composición por 100 g",
+          "identificador": "169928",
+          "url": "https://fdc.nal.usda.gov/food-details/169928/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Caqui japonés crudo",
+      "grupo": "Frutas",
+      "fdcId": "169941",
+      "nutrimentos": {
+        "kcal": 70.0,
+        "proteina": 0.58,
+        "carbohidratos": 18.6,
+        "grasas": 0.19,
+        "fibra": 3.6,
+        "sodio": 1.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Persimmons, japanese, raw · composición por 100 g",
+          "identificador": "169941",
+          "url": "https://fdc.nal.usda.gov/food-details/169941/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Arándano azul crudo",
+      "grupo": "Frutas",
+      "fdcId": "171711",
+      "nutrimentos": {
+        "kcal": 57.0,
+        "proteina": 0.74,
+        "carbohidratos": 14.5,
+        "grasas": 0.33,
+        "fibra": 2.4,
+        "sodio": 1.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Blueberries, raw · composición por 100 g",
+          "identificador": "171711",
+          "url": "https://fdc.nal.usda.gov/food-details/171711/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Carambola cruda",
+      "grupo": "Frutas",
+      "fdcId": "171715",
+      "nutrimentos": {
+        "kcal": 31.0,
+        "proteina": 1.04,
+        "carbohidratos": 6.73,
+        "grasas": 0.33,
+        "fibra": 2.8,
+        "sodio": 2.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Carambola, (starfruit), raw · composición por 100 g",
+          "identificador": "171715",
+          "url": "https://fdc.nal.usda.gov/food-details/171715/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Arándano rojo crudo",
+      "grupo": "Frutas",
+      "fdcId": "171722",
+      "nutrimentos": {
+        "kcal": 46.0,
+        "proteina": 0.46,
+        "carbohidratos": 12.0,
+        "grasas": 0.13,
+        "fibra": 3.6,
+        "sodio": 2.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Cranberries, raw · composición por 100 g",
+          "identificador": "171722",
+          "url": "https://fdc.nal.usda.gov/food-details/171722/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Grosella espinosa cruda",
+      "grupo": "Frutas",
+      "fdcId": "173030",
+      "nutrimentos": {
+        "kcal": 44.0,
+        "proteina": 0.88,
+        "carbohidratos": 10.2,
+        "grasas": 0.58,
+        "fibra": 4.3,
+        "sodio": 1.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Gooseberries, raw · composición por 100 g",
+          "identificador": "173030",
+          "url": "https://fdc.nal.usda.gov/food-details/173030/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Zarzamora cruda",
+      "grupo": "Frutas",
+      "fdcId": "173946",
+      "nutrimentos": {
+        "kcal": 43.0,
+        "proteina": 1.39,
+        "carbohidratos": 9.61,
+        "grasas": 0.49,
+        "fibra": 5.3,
+        "sodio": 1.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Blackberries, raw · composición por 100 g",
+          "identificador": "173946",
+          "url": "https://fdc.nal.usda.gov/food-details/173946/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Chirimoya cruda",
+      "grupo": "Frutas",
+      "fdcId": "173953",
+      "nutrimentos": {
+        "kcal": 75.0,
+        "proteina": 1.57,
+        "carbohidratos": 17.7,
+        "grasas": 0.68,
+        "fibra": 3.0,
+        "sodio": 7.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Cherimoya, raw · composición por 100 g",
+          "identificador": "173953",
+          "url": "https://fdc.nal.usda.gov/food-details/173953/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Yaca cruda",
+      "grupo": "Frutas",
+      "fdcId": "174687",
+      "nutrimentos": {
+        "kcal": 95.0,
+        "proteina": 1.72,
+        "carbohidratos": 23.2,
+        "grasas": 0.64,
+        "fibra": 1.5,
+        "sodio": 2.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Jackfruit, raw · composición por 100 g",
+          "identificador": "174687",
+          "url": "https://fdc.nal.usda.gov/food-details/174687/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Ruibarbo crudo",
+      "grupo": "Verduras",
+      "fdcId": "167758",
+      "nutrimentos": {
+        "kcal": 21.0,
+        "proteina": 0.9,
+        "carbohidratos": 4.54,
+        "grasas": 0.2,
+        "fibra": 1.8,
+        "sodio": 4.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Rhubarb, raw · composición por 100 g",
+          "identificador": "167758",
+          "url": "https://fdc.nal.usda.gov/food-details/167758/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Endivia cruda",
+      "grupo": "Verduras",
+      "fdcId": "168412",
+      "nutrimentos": {
+        "kcal": 17.0,
+        "proteina": 1.25,
+        "carbohidratos": 3.35,
+        "grasas": 0.2,
+        "fibra": 3.1,
+        "sodio": 22.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Endive, raw · composición por 100 g",
+          "identificador": "168412",
+          "url": "https://fdc.nal.usda.gov/food-details/168412/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Col rizada cruda",
+      "grupo": "Verduras",
+      "fdcId": "168421",
+      "nutrimentos": {
+        "kcal": 35.0,
+        "proteina": 2.92,
+        "carbohidratos": 4.42,
+        "grasas": 1.49,
+        "fibra": 4.1,
+        "sodio": 53.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Kale, raw · composición por 100 g",
+          "identificador": "168421",
+          "url": "https://fdc.nal.usda.gov/food-details/168421/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Nabicol crudo",
+      "grupo": "Verduras",
+      "fdcId": "168454",
+      "nutrimentos": {
+        "kcal": 37.0,
+        "proteina": 1.08,
+        "carbohidratos": 8.62,
+        "grasas": 0.16,
+        "fibra": 2.3,
+        "sodio": 12.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Rutabagas, raw · composición por 100 g",
+          "identificador": "168454",
+          "url": "https://fdc.nal.usda.gov/food-details/168454/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Achicoria roja cruda",
+      "grupo": "Verduras",
+      "fdcId": "168564",
+      "nutrimentos": {
+        "kcal": 23.0,
+        "proteina": 1.43,
+        "carbohidratos": 4.48,
+        "grasas": 0.25,
+        "fibra": 0.9,
+        "sodio": 22.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Radicchio, raw · composición por 100 g",
+          "identificador": "168564",
+          "url": "https://fdc.nal.usda.gov/food-details/168564/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Brote de bambú crudo",
+      "grupo": "Verduras",
+      "fdcId": "169210",
+      "nutrimentos": {
+        "kcal": 27.0,
+        "proteina": 2.6,
+        "carbohidratos": 5.2,
+        "grasas": 0.3,
+        "fibra": 2.2,
+        "sodio": 4.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Bamboo shoots, raw · composición por 100 g",
+          "identificador": "169210",
+          "url": "https://fdc.nal.usda.gov/food-details/169210/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Hojas de diente de león crudas",
+      "grupo": "Verduras",
+      "fdcId": "169226",
+      "nutrimentos": {
+        "kcal": 45.0,
+        "proteina": 2.7,
+        "carbohidratos": 9.2,
+        "grasas": 0.7,
+        "fibra": 3.5,
+        "sodio": 76.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Dandelion greens, raw · composición por 100 g",
+          "identificador": "169226",
+          "url": "https://fdc.nal.usda.gov/food-details/169226/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Puerro crudo",
+      "grupo": "Verduras",
+      "fdcId": "169246",
+      "nutrimentos": {
+        "kcal": 61.0,
+        "proteina": 1.5,
+        "carbohidratos": 14.2,
+        "grasas": 0.3,
+        "fibra": 1.8,
+        "sodio": 20.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Leeks, (bulb and lower leaf-portion), raw · composición por 100 g",
+          "identificador": "169246",
+          "url": "https://fdc.nal.usda.gov/food-details/169246/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Lechuga romana cruda",
+      "grupo": "Verduras",
+      "fdcId": "169247",
+      "nutrimentos": {
+        "kcal": 17.0,
+        "proteina": 1.23,
+        "carbohidratos": 3.29,
+        "grasas": 0.3,
+        "fibra": 2.1,
+        "sodio": 8.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Lettuce, cos or romaine, raw · composición por 100 g",
+          "identificador": "169247",
+          "url": "https://fdc.nal.usda.gov/food-details/169247/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Hojas de mostaza crudas",
+      "grupo": "Verduras",
+      "fdcId": "169256",
+      "nutrimentos": {
+        "kcal": 27.0,
+        "proteina": 2.86,
+        "carbohidratos": 4.67,
+        "grasas": 0.42,
+        "fibra": 3.2,
+        "sodio": 20.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Mustard greens, raw · composición por 100 g",
+          "identificador": "169256",
+          "url": "https://fdc.nal.usda.gov/food-details/169256/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Okra cruda",
+      "grupo": "Verduras",
+      "fdcId": "169260",
+      "nutrimentos": {
+        "kcal": 33.0,
+        "proteina": 1.93,
+        "carbohidratos": 7.45,
+        "grasas": 0.19,
+        "fibra": 3.2,
+        "sodio": 7.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Okra, raw · composición por 100 g",
+          "identificador": "169260",
+          "url": "https://fdc.nal.usda.gov/food-details/169260/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Bulbo de hinojo crudo",
+      "grupo": "Verduras",
+      "fdcId": "169385",
+      "nutrimentos": {
+        "kcal": 31.0,
+        "proteina": 1.24,
+        "carbohidratos": 7.3,
+        "grasas": 0.2,
+        "fibra": 3.1,
+        "sodio": 52.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Fennel, bulb, raw · composición por 100 g",
+          "identificador": "169385",
+          "url": "https://fdc.nal.usda.gov/food-details/169385/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Arúgula cruda",
+      "grupo": "Verduras",
+      "fdcId": "169387",
+      "nutrimentos": {
+        "kcal": 25.0,
+        "proteina": 2.58,
+        "carbohidratos": 3.65,
+        "grasas": 0.66,
+        "fibra": 1.6,
+        "sodio": 27.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Arugula, raw · composición por 100 g",
+          "identificador": "169387",
+          "url": "https://fdc.nal.usda.gov/food-details/169387/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Berro crudo",
+      "grupo": "Verduras",
+      "fdcId": "170068",
+      "nutrimentos": {
+        "kcal": 11.0,
+        "proteina": 2.3,
+        "carbohidratos": 1.29,
+        "grasas": 0.1,
+        "fibra": 0.5,
+        "sodio": 41.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Watercress, raw · composición por 100 g",
+          "identificador": "170068",
+          "url": "https://fdc.nal.usda.gov/food-details/170068/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Coles de Bruselas crudas",
+      "grupo": "Verduras",
+      "fdcId": "170383",
+      "nutrimentos": {
+        "kcal": 43.0,
+        "proteina": 3.38,
+        "carbohidratos": 8.95,
+        "grasas": 0.3,
+        "fibra": 3.8,
+        "sodio": 25.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Brussels sprouts, raw · composición por 100 g",
+          "identificador": "170383",
+          "url": "https://fdc.nal.usda.gov/food-details/170383/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Apionabo crudo",
+      "grupo": "Verduras",
+      "fdcId": "170400",
+      "nutrimentos": {
+        "kcal": 42.0,
+        "proteina": 1.5,
+        "carbohidratos": 9.2,
+        "grasas": 0.3,
+        "fibra": 1.8,
+        "sodio": 100
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Celeriac, raw · composición por 100 g",
+          "identificador": "170400",
+          "url": "https://fdc.nal.usda.gov/food-details/170400/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Berza cruda",
+      "grupo": "Verduras",
+      "fdcId": "170406",
+      "nutrimentos": {
+        "kcal": 32.0,
+        "proteina": 3.02,
+        "carbohidratos": 5.42,
+        "grasas": 0.61,
+        "fibra": 4.0,
+        "sodio": 17.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Collards, raw · composición por 100 g",
+          "identificador": "170406",
+          "url": "https://fdc.nal.usda.gov/food-details/170406/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    },
+    {
+      "nombre": "Chirivía cruda",
+      "grupo": "Verduras",
+      "fdcId": "170417",
+      "nutrimentos": {
+        "kcal": 75.0,
+        "proteina": 1.2,
+        "carbohidratos": 18.0,
+        "grasas": 0.3,
+        "fibra": 4.9,
+        "sodio": 10.0
+      },
+      "fuentes": [
+        {
+          "nombre": "USDA FoodData Central",
+          "edicion": "SR Legacy, abril de 2018",
+          "referencia": "Parsnips, raw · composición por 100 g",
+          "identificador": "170417",
+          "url": "https://fdc.nal.usda.gov/food-details/170417/nutrients",
+          "tipoDato": "composicion"
+        }
+      ]
+    }
+  ]
+}

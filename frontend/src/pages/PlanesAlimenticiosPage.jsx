@@ -1,3 +1,4 @@
+import PortadaDieta from '../components/planes/PortadaDieta'
 import MisDietasPanel from '../components/community/MisDietasPanel'
 import { useAuth } from '../context/auth'
 import useModalAccesible from '../hooks/useModalAccesible'
@@ -254,6 +255,8 @@ function PlanesAlimenticiosPage() {
    * NUEVO PLAN
    */
 
+  const [imagenPortada, setImagenPortada] = useState('')
+  const [procesandoPortada, setProcesandoPortada] = useState(false)
   const [nombre, setNombre] =
     useState('')
 
@@ -1497,6 +1500,7 @@ function PlanesAlimenticiosPage() {
     setComidas(nuevas)
     setComidaActivaId(nuevas[0].id)
     setPlanEditandoId('')
+    setImagenPortada('')
     setNombre('Plan nutricional - ' + obtenerFechaActual())
     setMetaEnergiaIngresada('')
     setObjetivo(objetivos.map(v => ({
@@ -1527,6 +1531,7 @@ function PlanesAlimenticiosPage() {
     setComidas(copias.length ? copias.map(normalizarPreparaciones) : crearComidasIniciales())
     setComidaActivaId(copias[0]?.id || '')
     setPlanEditandoId('')
+    setImagenPortada(plan.imagenPortada || '')
     setNombre((plan.nombre || 'Plan') + ' (copia)')
     setObjetivo(plan.objetivo || '')
     setMetaEnergiaIngresada(plan.metaEnergiaKcal == null ? '' : String(plan.metaEnergiaKcal))
@@ -1550,6 +1555,7 @@ function PlanesAlimenticiosPage() {
     event,
   ) {
     event.preventDefault()
+    if (procesandoPortada) return
 
     if (!pacienteId) {
       setError(
@@ -1717,6 +1723,7 @@ function PlanesAlimenticiosPage() {
         objetivo: objetivo.trim(),
         metaEnergiaKcal: metaEnergiaPersonalizada ? valorMetaEnergia : null,
         fechaInicio: `${fechaPlan}T12:00:00.000Z`,
+        imagenPortada,
         comidas: comidasPayload,
       }
 
@@ -1730,6 +1737,7 @@ function PlanesAlimenticiosPage() {
           : [data.plan, ...actuales],
       )
 
+      setImagenPortada('')
       setNombre('')
       setObjetivo('')
       setMetaEnergiaIngresada('')
@@ -1809,6 +1817,7 @@ function PlanesAlimenticiosPage() {
     }))
 
     setPlanEditandoId(plan._id)
+    setImagenPortada(plan.imagenPortada || '')
     setNombre(plan.nombre || '')
     setObjetivo(plan.objetivo || '')
     setMetaEnergiaIngresada(plan.metaEnergiaKcal == null ? '' : String(plan.metaEnergiaKcal))
@@ -1828,6 +1837,7 @@ function PlanesAlimenticiosPage() {
   function cancelarEdicion() {
     const nuevas = crearComidasIniciales()
     setPlanEditandoId('')
+    setImagenPortada('')
     setNombre('')
     setObjetivo('')
     setMetaEnergiaIngresada('')
@@ -1904,6 +1914,7 @@ function PlanesAlimenticiosPage() {
     eleccionMostrada.current = ''
     if (searchParams.has('paciente') || searchParams.has('editar')) navigate('/planes', {replace:true})
 
+    setImagenPortada('')
     setNombre('')
     setObjetivo('')
     setMetaEnergiaIngresada('')
@@ -2197,6 +2208,9 @@ function PlanesAlimenticiosPage() {
                   />
                 </label>
               </div>
+
+              <PortadaDieta key={pacienteId + ':' + planEditandoId} imagen={imagenPortada} onChange={setImagenPortada}
+                onProcesando={setProcesandoPortada} disabled={guardando} />
 
               {!planEditandoId && <section aria-labelledby="configuracion-dieta" className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#c9dfd0] bg-white p-4">
                 <div>
@@ -2841,7 +2855,7 @@ function PlanesAlimenticiosPage() {
                   )}
                   <button
                     type="submit"
-                    disabled={guardando}
+                    disabled={guardando || procesandoPortada}
                     className="flex items-center justify-center gap-2 rounded-xl bg-[#246b55] px-6 py-3 text-sm font-bold text-white shadow-[0_8px_20px_rgba(36,107,85,0.2)] transition hover:bg-[#1d5947] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                   {guardando ? (

@@ -260,6 +260,7 @@ const planAlimenticioSchema =
         default: '',
       },
 
+      imagenPortada: { type: String, default: '' },
       metaEnergiaKcal: { type: Number, default: null, validate: valor => valor === null || (Number.isFinite(valor) && valor > 0) },
 
       comidas: {

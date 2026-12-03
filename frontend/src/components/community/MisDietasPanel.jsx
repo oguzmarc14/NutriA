@@ -1,3 +1,4 @@
+import { VistaPortadaDieta } from '../planes/PortadaDieta'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { BookOpen, CalendarDays, Copy, Eye, Flame, Trash2, Utensils, X } from 'lucide-react'
@@ -149,6 +150,7 @@ export default function MisDietasPanel({ onUsar } = {}) {
             <p className="text-xs text-[#52715e]">Guardada {fmt(opened.fechaGuardado)}</p></div>
           <button type="button" aria-label={onUsar ? "Volver a la lista" : "Cerrar"} onClick={() => setOpened(null)}>{onUsar ? "Volver a la lista" : <X />}</button>
         </div>
+        <VistaPortadaDieta imagen={opened.plan?.imagenPortada} />
         {opened.plan?.objetivo && <p className="whitespace-pre-wrap text-sm text-[#52715e]">{opened.plan.objetivo}</p>}
         {!opened.plan?.comidas?.length && <p className="text-sm text-[#52715e]">Esta dieta no tiene comidas registradas.</p>}
         {(opened.plan?.comidas || []).map((meal, index) => <div key={index} className="rounded-xl bg-[#f0f7f0] p-4">

@@ -1,3 +1,4 @@
+import { VistaPortadaDieta } from '../components/planes/PortadaDieta'
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
@@ -56,6 +57,7 @@ function TarjetaDieta({ plan, paciente, esReciente, onEditar, onEliminar, onErro
               <span className={'rounded-full px-3 py-1 text-xs font-bold ' + (esReciente ? 'bg-[#e1f1e6] text-[#246b55]' : 'bg-[#f0ece7] text-[#746d66]')}>{esReciente ? 'Más reciente' : 'Histórico'}</span>
             </div>
             <h3 className="break-words text-xl font-black text-[#173f34]">{plan.nombre || 'Plan sin nombre'}</h3>
+            <VistaPortadaDieta imagen={plan.imagenPortada} />
             <p className={'mt-1 text-xs font-bold ' + (plan.aceptacionPaciente?.estado === 'aceptada' ? 'text-emerald-800' : 'text-amber-800')}>
               {plan.aceptacionPaciente?.estado === 'aceptada' ? '✓ Recepción confirmada por el paciente' : 'Esperando confirmación de recepción'}
             </p>

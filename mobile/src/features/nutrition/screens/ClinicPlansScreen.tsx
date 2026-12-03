@@ -6,7 +6,7 @@ import type { Plan } from '../plans/models'
 import { request } from '@/core/api/client'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { router, useLocalSearchParams } from 'expo-router'
-import { Text, View } from 'react-native'
+import { Image, Text, View } from 'react-native'
 import { useResource } from '@/shared/hooks/useResource'
 import { Button, Page, styles } from '@/shared/ui/primitives'
 import { ListState } from '@/shared/ui/ListState'
@@ -49,6 +49,8 @@ export default function ClinicPlansScreen() {
       {!resource.data.planes.length && <Text style={styles.body}>Este paciente todavía no tiene dietas registradas.</Text>}
       {resource.data.planes.map(plan => <View key={plan._id} style={styles.card}>
         <Text style={styles.cardTitle}>{plan.nombre}</Text>
+        {!!plan.imagenPortada && <Image source={{ uri: plan.imagenPortada }} resizeMode="contain"
+          accessibilityLabel="Portada de la dieta" style={{ width: '100%', aspectRatio: 1.65, borderRadius: 14 }} />}
         <Text style={styles.body}>Desde {plan.fechaInicio.slice(0, 10)} · {plan.comidas.length} comidas</Text>
         <Text style={[styles.body, { fontSize: 13, fontWeight: '700',
           color: plan.aceptacionPaciente?.estado === 'aceptada' ? '#176344' : '#846d3e' }]}>

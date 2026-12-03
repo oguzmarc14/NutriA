@@ -1,3 +1,4 @@
+import { VistaPortadaDieta } from '../planes/PortadaDieta'
 import { CalendarDays, CheckCircle2, ClipboardCheck, Utensils } from 'lucide-react'
 import { useState } from 'react'
 import { fechaDietaLegible, inicioDieta } from '../../utils/calendarioDietas'
@@ -24,20 +25,26 @@ function CardPlanPaciente({ fecha, onSeguimientoGuardado, plan, seguimientos = [
     <article className="min-w-0 overflow-hidden rounded-3xl border border-[#eadfc8] bg-white/85 p-4 shadow-[0_12px_35px_rgba(94,76,48,0.07)] sm:p-5">
       {comidaActiva && <ModalSeguimientoComida comida={comidaActiva} fecha={fecha} plan={plan} registro={encontrarRegistro(comidaActiva)} onCerrar={() => setComidaActiva(null)} onGuardado={onSeguimientoGuardado} />}
       <div className="flex flex-col gap-2 border-b border-[#efe5d2] pb-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-[0.12em] text-[#9a7446]">{estadoPlan || (plan.activo ? 'Plan actual' : 'Plan anterior')}</p><h2 className="mt-1 break-words text-xl font-extrabold text-[#173f34]">{plan.nombre}</h2><p className="mt-1 break-words text-sm text-slate-500">{plan.objetivo || 'Sin objetivo registrado'}</p></div>
+        <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-[0.12em] text-[#9a7446]">{estadoPlan || (plan.activo ? 'Plan actual' : 'Plan anterior')}</p><h2 className="mt-1 break-words text-xl font-extrabold text-[#173f34]">{plan.nombre}</h2></div>
         <span className="flex min-w-0 items-center gap-2 text-xs font-bold text-[#7b684d]"><CalendarDays size={15} className="shrink-0" /><span className="break-words">{fechaDietaLegible(inicioDieta(plan))}</span></span>
       </div>
 
+      <VistaPortadaDieta imagen={plan.imagenPortada} />
+      {plan.objetivo && <p className="mt-3 whitespace-pre-wrap break-words text-sm text-[#52716a]">{plan.objetivo}</p>}
       <div className="mt-5 space-y-4">
         {plan.comidas?.length > 0 ? plan.comidas.map((comida, index) => {
           const registro = encontrarRegistro(comida)
+          const preparaciones = agruparPreparaciones(comida)
+          const bebidas = preparaciones.filter(item => item.tipo === 'bebida').length
+          const platillos = preparaciones.length - bebidas
           return (
           <section key={comida._id || index} className="min-w-0 overflow-hidden rounded-2xl bg-[#f7f2e7] p-3 sm:p-4">
             <div className="flex min-w-0 items-start gap-2"><Utensils size={17} className="mt-0.5 shrink-0 text-[#8a6840]" /><div className="min-w-0"><p className="break-words text-xs font-bold uppercase tracking-wide text-[#8a6840]">{comida.nombre || `Comida ${index + 1}`}</p>{comida.hora && <p className="mt-1 inline-flex rounded-lg bg-[#e2efe5] px-2 py-1 text-xs font-extrabold text-[#246b55]">Hora: {comida.hora}</p>}<h3 className="break-words font-extrabold text-[#173f34]">{comida.platillo || 'Platillo sin nombre'}</h3></div></div>
+            <p className="mt-2 text-xs font-semibold text-[#52716a]">{platillos} {platillos === 1 ? "platillo" : "platillos"} · {bebidas} {bebidas === 1 ? "bebida" : "bebidas"}</p>
             <p className="mt-2 text-xs font-bold text-[#6e9484]">{comida.alimentos?.reduce((total, alimento) => total + ((Number(alimento.porcion?.gramos) || 0) * (Number(alimento.cantidad) || 0)), 0).toLocaleString('es-MX', { maximumFractionDigits: 0 })} g conocidos</p>
             <div className="mt-3 space-y-2">
-              {agruparPreparaciones(comida).length > 0 ?
-                agruparPreparaciones(comida).map((grupo,index) =>
+              {preparaciones.length > 0 ?
+                preparaciones.map((grupo,index) =>
                   <div key={grupo.id || index} className="rounded-xl border border-[#d5e6d9] bg-[#edf6ee] p-3">
                     <p className="mb-2 text-xs font-extrabold text-[#246b55]">
                       {grupo.tipo==='bebida'?'🥤 Bebida':'🍽️ Platillo'}: {grupo.nombre || 'Sin nombre'}

@@ -1,0 +1,45 @@
+{
+  "metadata": {
+    "origen": "imss",
+    "activo": true,
+    "revisado": true,
+    "fechaRevision": "2026-12-02T00:00:00.000Z",
+    "grupo": "Aceites y grasas",
+    "subgrupo": "Con proteína",
+    "equivalentes": 1,
+    "nutrimentos": {
+      "kcal": 70,
+      "proteina": 3,
+      "carbohidratos": 3,
+      "grasas": 5
+    },
+    "fuentes": [
+      {
+        "nombre": "IMSS",
+        "edicion": "Cartera de Alimentación Saludable y Ejercicio 2024",
+        "referencia": "Lista de intercambio de alimentos del mismo grupo, tabla de aceites y grasas",
+        "url": "https://www.imss.gob.mx/sites/all/statics/salud/guias_salud/CARTERA_ALIMENTACION_2024_DIGITAL.pdf#page=12",
+        "tipoDato": "equivalencia"
+      }
+    ],
+    "notasRevision": "Porción de intercambio del IMSS. Macronutrimentos promedio del subgrupo de grasas con proteína."
+  },
+  "alimentos": [
+    {
+      "nombre": "Semilla de girasol",
+      "porcion": {
+        "cantidad": 4,
+        "unidad": "cucharaditas",
+        "descripcion": "4 cucharaditas"
+      }
+    },
+    {
+      "nombre": "Semillas de calabaza",
+      "porcion": {
+        "cantidad": 1.5,
+        "unidad": "cucharadas",
+        "descripcion": "1½ cucharadas"
+      }
+    }
+  ]
+}

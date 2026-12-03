@@ -6,7 +6,7 @@ import { localToday, type CalendarView } from '@/features/clinic/workCalendar'
 import { exportPlan, loadClinicBrand } from '../plans/exportPlan'
 import { router } from 'expo-router'
 import { useState } from 'react'
-import { ActivityIndicator, Text, TextInput, View } from 'react-native'
+import { Image, ActivityIndicator, Text, TextInput, View } from 'react-native'
 import { request } from '@/core/api/client'
 import { useAuth } from '@/features/auth/AuthProvider'
 import { Button, Page, styles } from '@/shared/ui/primitives'
@@ -15,7 +15,7 @@ import { activePlan, findTracking, states, validDay, type TrackingRecord } from 
 
 type Meal = PlanMeal & { _id: string }
 
-type Plan = { _id: string; nombre: string; objetivo?: string; fechaInicio?: string; createdAt: string; comidas: Meal[];
+type Plan = { _id: string; nombre: string; objetivo?: string; imagenPortada?: string; fechaInicio?: string; createdAt: string; comidas: Meal[];
   aceptacionPaciente?: { estado?: 'pendiente'|'aceptada'; fecha?: string|null } }
 type Profile = { paciente?: {name?: string}; planes: Plan[]; seguimientosComida: TrackingRecord[] }
 
@@ -85,6 +85,8 @@ export default function PatientPlanScreen() {
     {plan ? <>
       <View style={styles.card}>
         <Text style={styles.cardTitle}>{plan.nombre}</Text>
+        {!!plan.imagenPortada && <Image source={{ uri: plan.imagenPortada }} resizeMode="contain"
+          accessibilityLabel="Portada de la dieta" style={{ width: '100%', aspectRatio: 1.65, borderRadius: 14 }} />}
         <Text style={styles.body}>Aplicable desde {startDate(plan)}</Text>
         {!!plan.objetivo && <Text style={styles.body}>{plan.objetivo}</Text>}
         {plan.aceptacionPaciente?.estado === 'aceptada' ?
