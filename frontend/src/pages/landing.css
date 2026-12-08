@@ -115,3 +115,19 @@
  .nutria-story-logo{padding:7%}
  .nutria-story-logo img{max-width:230px}
 }
+
+/* Keep the complete first impression visible on desktop without clipping on small screens. */
+@media (min-width: 851px) {
+ .nutria-landing .nutria-nav{min-height:76px}
+ .nutria-hero{min-height:calc(100vh - 77px - 63px);min-height:calc(100svh - 77px - 63px);display:flex;align-items:center;padding:clamp(18px,4vh,56px) 0}
+ .nutria-hero h1{font-size:clamp(2.65rem,min(5.5vw,8.1vh),5rem);margin:12px 0 16px}
+ .nutria-hero .nutria-actions,.nutria-hero .nutria-meta{margin-top:clamp(12px,2.5vh,24px)}
+ .nutria-hero-art{width:min(100%,62vh);justify-self:center}
+ .nutria-strip{min-height:63px;display:flex;align-items:center;padding:16px 0}
+}
+@media (min-width: 851px) and (max-height: 760px) {
+ .nutria-hero{padding-block:18px}
+ .nutria-hero p{line-height:1.5;margin-bottom:8px}
+ .nutria-hero .nutria-pill{padding-block:6px}
+ .nutria-hero .nutria-actions,.nutria-hero .nutria-meta{margin-top:12px}
+}
