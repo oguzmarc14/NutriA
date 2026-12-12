@@ -63,15 +63,16 @@ export default function AgendaPublicaPage() {
              <h2 className="text-lg font-extrabold">Próximos 21 días</h2>
              <span className="nutria-agenda-pill rounded-full px-3 py-1 text-xs font-bold">60 minutos por consulta</span>
            </div>
+           {datos.pagoEnLinea && <p className="my-3 text-sm font-bold">Elige un horario para ver la tarifa y pagar con tarjeta.</p>}
            <SelectorDisponibilidad dias={datos.dias} seleccion={seleccion} onSelect={s=>{setSeleccion(s);setCopiado(false);setImporteConfirmado(false)}} zonaHoraria={datos.zonaHoraria}/>
            {seleccion && <div className="nutria-agenda-day rounded-2xl border p-5">
              <h3 className="flex items-center gap-2 text-base font-extrabold"><CalendarCheck size={19}/>Horario seleccionado</h3>
              <p className="mt-2 text-sm">Fecha: <strong>{seleccion.fecha}</strong> · Hora: <strong>{seleccion.hora}</strong></p>
+             {datos.pagoEnLinea && <PagoEnAgenda nutritionistId={nutritionistId} horario={seleccion} />}
              {wa && <a href={wa} target="_blank" rel="noopener noreferrer"
                className="nutria-agenda-primary mt-4 inline-flex min-h-11 items-center rounded-xl px-4 text-sm font-bold">
                Acordar pago en efectivo por WhatsApp
              </a>}
-             {datos.pagoEnLinea && <PagoEnAgenda nutritionistId={nutritionistId} horario={seleccion} />}
              {!datos.pagoEnLinea && wa && cobros.enlaceMercadoPago && <div className="mt-4 space-y-2">
                <label className="flex min-h-11 items-center gap-2 text-sm">
                  <input type="checkbox" checked={importeConfirmado} onChange={event => setImporteConfirmado(event.target.checked)} />
